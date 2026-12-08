@@ -2,13 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { formatDate } from '../../lib/format';
+import { SITE_NAME } from '../../consts';
 
 const notes = (await getCollection('notes', (e) => !e.data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 ---
 
-<Base title="学习笔记 · 我的主页" description="新概念英语的复习排期与词汇记忆训练。">
+<Base title={`学习笔记 · ${SITE_NAME}`} description="新概念英语的复习排期与词汇记忆训练。">
   <div class="eyebrow reveal" style="--i:0">备考记录</div>
   <h1 class="page-title reveal" style="--i:1">学习笔记</h1>
   <p class="page-sub reveal" style="--i:2">

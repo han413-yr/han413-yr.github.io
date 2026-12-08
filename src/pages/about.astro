@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE_NAME } from '../consts';
 ---
 
-<Base title="关于 · 我的主页" description="关于这个站点和它的作者。">
+<Base title={`关于 · ${SITE_NAME}`} description="关于这个站点和它的作者。">
   <div class="eyebrow reveal" style="--i:0">作者与站点</div>
   <h1 class="page-title reveal" style="--i:1">关于</h1>
   <p class="page-sub reveal" style="--i:2">这个站是谁做的，为什么做。</p>

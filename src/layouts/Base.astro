@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { SITE_NAME, SITE_DESC } from '../consts';
 
 interface Props {
   title: string;
@@ -9,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = '个人主页 · 游戏攻略与学习笔记',
+  description = SITE_DESC,
   progress = false,
 } = Astro.props;
 const path = Astro.url.pathname;
@@ -59,7 +60,7 @@ const isActive = (href: string) =>
       <div class="wrap">
         <a href="/" class="brand">
           <span class="brand-dot"></span>
-          <span>我的主页</span>
+          <span>{SITE_NAME}</span>
         </a>
         <nav class="nav">
           {
@@ -111,8 +112,8 @@ const isActive = (href: string) =>
 
     <footer class="site-footer">
       <div class="wrap">
-        <span>© {new Date().getFullYear()} 我的主页</span>
-        <span>用 Astro 构建 · 托管于 Cloudflare Pages</span>
+        <span>© {new Date().getFullYear()} {SITE_NAME}</span>
+        <span>用 Astro 构建 · 托管于 GitHub Pages</span>
       </div>
     </footer>
 
