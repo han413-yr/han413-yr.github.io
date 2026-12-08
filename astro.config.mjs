@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://han413-yr.github.io',
   markdown: {
     shikiConfig: {
       theme: 'github-dark',
