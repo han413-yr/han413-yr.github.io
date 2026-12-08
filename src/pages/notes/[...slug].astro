@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { formatDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('notes');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, date, tags } = entry.data;
+---
+
+<Base title={`${title} · 学习笔记`} description={description} progress={true}>
+  <article class="article">
+    <header class="article-header reveal" style="--i:0">
+      <h1>{title}</h1>
+      <div class="item-meta">
+        {tags.map((tag) => <span class="tag">{tag}</span>)}
+        <span>{formatDate(date)}</span>
+      </div>
+    </header>
+
+    <div class="prose reveal" style="--i:1">
+      <Content />
+    </div>
+
+    <div class="article-footer">
+      <a href="/notes/" class="back-link">← 返回笔记列表</a>
+      <a href="/">回到首页</a>
+    </div>
+  </article>
+</Base>

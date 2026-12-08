@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../../lib/format';
+
+const notes = (await getCollection('notes', (e) => !e.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Base title="学习笔记 · 我的主页" description="高数、英语、错题本，备考期间整理出的复习路径。">
+  <h1 class="page-title reveal" style="--i:0">学习笔记</h1>
+  <p class="page-sub reveal" style="--i:1">
+    备考路上试过的办法，留下有效的，删掉没用的。方法比努力更影响结果。
+  </p>
+
+  <div class="tool-grid">
+    <a
+      href="/tools/nec-review.html"
+      class="tool-card reveal"
+      style="--i:2"
+    >
+      <span class="tool-label">进度工具</span>
+      <h3>新概念英语第一册 · 艾宾浩斯复习清单</h3>
+      <p>
+        102 天逐日安排，学后第 1 / 2 / 4 / 7 / 15 / 30 天六轮回看。点一下打勾，进度自动保存，
+        打开就知道今天该学哪两课、复习哪几对。
+      </p>
+    </a>
+    <a href="/nce-vocab/index.html" class="tool-card reveal" style="--i:3">
+      <span class="tool-label">每日工具</span>
+      <h3>新概念英语第一册 · 词汇记忆训练</h3>
+      <p>
+        155 个词条按 FSRS 算法排复习，每天只推该背的词。答错的自动进错词本，点一下能听发音，
+        进度存在浏览器里，换天再开接着来。
+      </p>
+    </a>
+  </div>
+
+  {
+    notes.length === 0 ? (
+      <p class="empty">还没有文章。</p>
+    ) : (
+      <div class="list">
+        {notes.map((post, idx) => (
+          <a
+            href={`/notes/${post.id}/`}
+            class="list-item reveal"
+            style={`--i:${idx % 5}`}
+          >
+            <span class="item-title">{post.data.title}</span>
+            <p class="item-desc">{post.data.description}</p>
+            <div class="item-meta">
+              {post.data.tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+              <span>{formatDate(post.data.date)}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    )
+  }
+</Base>

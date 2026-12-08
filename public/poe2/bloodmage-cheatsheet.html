@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>血法师 · 物理腐血流 · 1.0 开荒速查卡</title>
+<style>
+  :root{
+    --bg:#131010;
+    --panel:#1c1717;
+    --panel2:#221b1a;
+    --line:#372c2a;
+    --txt:#e9e1d9;
+    --muted:#a29089;
+    --blood:#c0392b;
+    --blood-soft:#e05a45;
+    --gold:#c9a227;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+    font-size:13px;
+    line-height:1.5;
+    padding:18px;
+  }
+  .page{max-width:1080px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  header{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:16px;
+    border-bottom:2px solid var(--blood);
+    padding-bottom:10px;margin-bottom:14px;
+  }
+  h1{font-size:21px;letter-spacing:.5px;font-weight:700}
+  h1 span{color:var(--blood-soft)}
+  .sub{color:var(--muted);font-size:11.5px;text-align:right;line-height:1.45}
+
+  /* ---------- panels ---------- */
+  .row{display:grid;gap:12px;margin-bottom:12px}
+  .cols-3{grid-template-columns:1fr 1fr 1.15fr}
+  .cols-4{grid-template-columns:repeat(4,1fr)}
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:11px 13px 12px;
+  }
+  .panel h2{
+    font-size:12.5px;font-weight:700;color:var(--gold);
+    letter-spacing:.8px;margin-bottom:8px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .panel h2::before{
+    content:"";width:3px;height:12px;background:var(--blood);border-radius:2px;
+  }
+  .panel h2 em{font-style:normal;color:var(--muted);font-weight:400;font-size:11px;letter-spacing:0}
+
+  /* ---------- micro cards ---------- */
+  .mech{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:9px 11px}
+  .mech b{display:block;font-size:12px;color:var(--blood-soft);margin-bottom:3px}
+  .mech p{font-size:11.5px;color:#cdbfb7;line-height:1.5}
+
+  /* ---------- lists ---------- */
+  ol.steps{list-style:none;counter-reset:s}
+  ol.steps li{
+    counter-increment:s;position:relative;padding-left:22px;
+    margin-bottom:6px;font-size:12px;line-height:1.45;
+  }
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:0;top:0;
+    width:16px;height:16px;border-radius:3px;background:var(--blood);
+    color:#fff;font-size:10.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ol.steps li b{color:#fff}
+  ol.steps li em{font-style:normal;color:var(--muted);font-size:11px}
+
+  ul.plain{list-style:none}
+  ul.plain li{
+    padding-left:11px;position:relative;margin-bottom:5px;
+    font-size:12px;line-height:1.45;
+  }
+  ul.plain li::before{content:"·";position:absolute;left:2px;color:var(--blood-soft);font-weight:700}
+
+  /* keyword chips */
+  .chip{
+    display:inline-block;background:#2a2020;border:1px solid var(--line);
+    border-radius:3px;padding:1px 6px;margin:2px 3px 2px 0;
+    font-size:10.5px;color:#d8c8bf;letter-spacing:.3px;
+  }
+  .k{color:var(--gold);font-weight:600}
+
+  /* gear table */
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  th,td{text-align:left;padding:4px 6px;border-bottom:1px solid rgba(55,44,42,.75);vertical-align:top}
+  th{color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.5px;border-bottom:1px solid var(--line)}
+  td:first-child{color:#fff;font-weight:600;white-space:nowrap;width:74px}
+  tr:last-child td{border-bottom:none}
+  .warn{color:#e8a59c}
+  .ok{color:#8fc98a}
+
+  /* redlines */
+  .redline{display:flex;gap:10px;flex-wrap:wrap}
+  .redline div{
+    flex:1 1 220px;background:#251a19;border:1px solid #4a2b28;
+    border-left:3px solid var(--blood);border-radius:4px;padding:8px 10px;
+    font-size:11.5px;line-height:1.45;
+  }
+  .redline div b{color:#f0b0a5}
+
+  footer{
+    margin-top:12px;padding-top:9px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:10.5px;line-height:1.5;
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  }
+
+  /* ---------- narrow screens ---------- */
+  @media (max-width:760px){
+    body{padding:12px}
+    .cols-3,.cols-4{grid-template-columns:1fr}
+    header{flex-direction:column;align-items:flex-start;gap:8px}
+    .sub{text-align:left}
+    h1{font-size:18px}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    @page{size:A4 portrait;margin:9mm}
+    body{background:#fff;color:#111;padding:0;font-size:10px}
+    .page{max-width:none}
+    header{border-bottom:2px solid #b5342a;margin-bottom:7px;padding-bottom:5px}
+    h1{font-size:15px}
+    h1 span{color:#b5342a}
+    .sub{font-size:8.5px;color:#666}
+    .row{gap:6px;margin-bottom:6px}
+    .panel{background:#fff;border:1px solid #bbb;padding:6px 8px;break-inside:avoid}
+    .panel h2{font-size:9.5px;color:#8a6d10;margin-bottom:5px}
+    .panel h2 em{font-size:8.5px;color:#777}
+    .mech{background:#faf7f5;border:1px solid #ddd;padding:5px 7px}
+    .mech b{font-size:9.5px;color:#b5342a;margin-bottom:1px}
+    .mech p{font-size:9px;color:#333;line-height:1.4}
+    ol.steps li{font-size:9.2px;margin-bottom:3px;padding-left:18px;line-height:1.35}
+    ol.steps li::before{width:13px;height:13px;font-size:8.5px;background:#b5342a}
+    ol.steps li em{font-size:8.5px;color:#777}
+    ul.plain li{font-size:9.2px;margin-bottom:2.5px;line-height:1.35}
+    ul.plain li::before{color:#b5342a}
+    table{font-size:9px}
+    th,td{padding:2.5px 4px;border-bottom:1px solid #e2dedb}
+    th{font-size:8.5px;color:#777}
+    .chip{background:#f4f1ef;border:1px solid #ddd;font-size:8.5px;padding:0 4px;color:#444}
+    .k{color:#8a6d10}
+    .warn{color:#b5342a}
+    .ok{color:#2f7a2a}
+    .redline div{background:#fdf6f5;border:1px solid #e6ccc9;border-left:3px solid #b5342a;
+      font-size:9px;padding:4px 6px}
+    .redline div b{color:#8c1f14}
+    footer{font-size:8px;color:#777;border-top:1px solid #ddd;margin-top:6px;padding-top:5px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>女巫 <span>· 血法师</span> · 物理腐血流 <span>1.0 开荒速查</span></h1>
+    <div class="sub">
+      PoE2 国际服 · 赛季 Conquerors of Wraeclast<br>
+      开服 12/12 03:00（北京）· 客户端 12/11 15:00 可下载
+    </div>
+  </header>
+
+  <!-- 核心机制 -->
+  <div class="row cols-3">
+    <div class="mech">
+      <b>① 血就是资源</b>
+      <p>占血术从第一次升华起生效，<strong>技能生命消耗 = 魔力消耗</strong>。降低技能魔力消耗 = 降低生命消耗 = 直接减伤。</p>
+    </div>
+    <div class="mech">
+      <b>② 生命残迹双通道</b>
+      <p>击杀 25% 掉；<strong>命中每 3 秒必掉</strong>；各回 11–410 生命，存在 8 秒，可溢出上限。打 Boss 也能回血，靠的是持续命中。</p>
+    </div>
+    <div class="mech">
+      <b>③ 腐化之血靠引爆</b>
+      <p>敌人<strong>每次受击额外掉血</strong>，最多掉到最大生命的一半。它不会自己跳 —— 断输出 = 断伤害 + 断续航。</p>
+    </div>
+  </div>
+
+  <div class="row cols-3">
+
+    <!-- 升华 + 天赋 -->
+    <div class="panel">
+      <h2>升华顺序<em>顺序错了全崩</em></h2>
+      <ol class="steps">
+        <li><b>活力虹吸</b> Vitality Siphon <em>／法术偷取生命，命根子，必须第一个</em></li>
+        <li><b>鲜血荆棘</b> → 送 <b>放血 Exsanguinate</b> <em>／主力技能</em></li>
+        <li><b>涌血</b> → 血器 Blood Vessel <em>／需先点活力虹吸；攒血爆发</em></li>
+        <li><b>血之统御</b> → 统御 Domination <em>／区域诅咒，击杀变召唤物，清图用</em></li>
+        <li><b>紧扼伤口</b> <em>／25% 击中伤害摊到 4 秒，防猝死</em></li>
+      </ol>
+      <p style="font-size:11px;color:#a29089;margin-top:5px">
+        <span class="warn">Gore Spike 已被 1.0 删除</span>，提到它的攻略都是旧版。
+      </p>
+
+      <h2 style="margin-top:12px">天赋优先级<em>不给路线，给判断</em></h2>
+      <ol class="steps">
+        <li><b>生命上限 %</b></li>
+        <li><b>生命回复 / 偷取 / 回复速率</b></li>
+        <li><b>物理法术伤害</b> <em>／女巫区新增 23 个</em></li>
+        <li><b>施法速度</b></li>
+        <li>暴击 <em>／后期再谈</em></li>
+      </ol>
+      <p style="font-size:11px;margin-top:6px;line-height:1.6">
+        搜索框直接打：
+        <span class="chip">Life</span><span class="chip">Physical</span><span class="chip">Spell Damage</span><span class="chip">Cast Speed</span><span class="chip">Leech</span><span class="chip">Recovery</span>
+      </p>
+      <p style="font-size:11px;color:#a29089;margin-top:4px">
+        判断：<span class="ok">同时给生命+伤害的优先</span>；只给伤害的往后放。<br>
+        <span class="warn">不点：</span>能量护盾为主 · 混沌伤害 · 持续伤害
+      </p>
+    </div>
+
+    <!-- 技能 + 循环 -->
+    <div class="panel">
+      <h2>技能三段<em>按阶段换主力</em></h2>
+      <ol class="steps">
+        <li><b>阶段一</b> 1 章～2 章中：<b>Unearth</b> + Brutality + Arcane Tempo<br><em>骨构造物当肉盾；空地无尸体时会乏力</em></li>
+        <li><b>阶段二</b> 升华后：<b>Exsanguinate</b> + Brutality + <b>Physical Mastery</b><br><em>物理精通给物理技能 +1 等级，核心辅助</em></li>
+        <li><b>阶段三</b> 打金怪/Boss：<b>Vulnerability</b> 降物抗 → 铺 Exsanguinate → <b>Bonestorm</b> 穿刺 → 血器喷</li>
+      </ol>
+      <p style="font-size:11px;margin-top:6px">
+        <span class="k">辅助优先级：</span>
+        <span class="chip">Brutality</span><span class="chip">Physical Mastery</span><span class="chip">Arcane Tempo</span><span class="chip">Magnified Area</span><span class="chip">Impale</span><span class="chip">Pin</span>
+      </p>
+
+      <h2 style="margin-top:12px">循环<em>节奏不能断</em></h2>
+      <ul class="plain">
+        <li><b>清图：</b>Exsanguinate 打怪堆中间 → 高频小伤害引爆腐化之血 → 边走边捡残迹（8 秒消失）→ 血器攒满遇金怪喷</li>
+        <li><b>Boss：</b>先铺腐化之血（等于多打它半条命）→ <strong>命中节奏不许断</strong>（每 3 秒掉一个残迹就是血瓶）→ 血器攒满再喷</li>
+        <li><b>核心纪律：</b>躲技能别躲太久。<span class="warn">断输出 = 断血。</span></li>
+      </ul>
+    </div>
+
+    <!-- 词条 -->
+    <div class="panel">
+      <h2>词条优先级<em>按部位</em></h2>
+      <table>
+        <tr><th>部位</th><th>优先词条</th></tr>
+        <tr><td>总原则</td><td><b>生命上限 → 三抗+混沌抗 → 移速 → <span style="color:#e05a45">降技能消耗</span> → 法术等级 → 施法速度 → 物伤%/法伤% → 生命回复</b></td></tr>
+        <tr><td>武器</td><td>+法术技能等级 / +物理法术等级 &gt; 法术伤害 &gt; 施法速度 &gt; 物理伤害%<br><span class="warn">✗ 别买「附加物理伤害」（只给攻击，法术吃不到）</span></td></tr>
+        <tr><td>副手</td><td>法术伤害 · 生命 · 抗性 · 施法速度</td></tr>
+        <tr><td>头盔</td><td>生命 &gt; 抗性 &gt; 能量护盾<span style="color:#a29089">（点绯红之力后才值钱）</span></td></tr>
+        <tr><td>胸甲</td><td><b>生命是底线</b> &gt; 混沌抗 &gt; 其他抗 &gt; 能量护盾</td></tr>
+        <tr><td>手套</td><td>生命 · 施法速度 · 物理/法术伤害</td></tr>
+        <tr><td>鞋子</td><td><b>移动速度优先</b> &gt; 生命 &gt; 抗性</td></tr>
+        <tr><td>腰带</td><td>生命 &gt; 抗性 &gt; 生命回复速率</td></tr>
+        <tr><td>戒指</td><td>生命 · 抗性 · 法术伤害 · 施法速度</td></tr>
+        <tr><td>项链</td><td><b>+法术技能等级</b>（顶半件装备）· 生命 · 属性 · 精魂</td></tr>
+      </table>
+      <p style="font-size:11px;color:#a29089;margin-top:6px;line-height:1.5">
+        <b style="color:#c9a227">阶段差异：</b>开荒期残迹是固定回血、池子小 → 缺的是<b>抗性+移速</b>；
+        进异界后池子变大、残迹占比下降 → 才需要<b>偷取+回复速率</b>。
+      </p>
+    </div>
+  </div>
+
+  <!-- 红线 -->
+  <div class="panel" style="margin-bottom:12px">
+    <h2>红线 · 贴在显示器上</h2>
+    <div class="redline">
+      <div><b>不点 Withering Collapse</b><br>那个 Keystone 会「无法造成持续伤害」，跟这套无关</div>
+      <div><b>不用 Corrosion</b><br>1.0 被砍：破甲从毒的 80% → 30%</div>
+      <div><b>不叠 Lifetap / Blood Magic</b><br>生命消耗会翻倍，等于自杀</div>
+      <div><b>不买附加元素伤害</b><br>你带 Brutality，元素伤害直接失效</div>
+    </div>
+  </div>
+
+  <!-- 时间线 -->
+  <div class="panel">
+    <h2>开服节奏<em>北京时间</em></h2>
+    <ul class="plain" style="column-count:2;column-gap:24px">
+      <li><b>12/11 15:00</b> 服务器关闭，官网客户端开下 150GB —— 当天下午就下</li>
+      <li><b>12/11 15:00</b> 官网预注册截止，奖励记得领</li>
+      <li><b>12/12 03:00</b> 开服。主线优先，别绕路刷图</li>
+      <li><b>12/12 白天</b> 补抗性、补生命，别追刷图效率</li>
+      <li><b>12/14 前后</b> 走不通就重开巫妖号 —— 起点一样，成本只有几天</li>
+      <li><b>第一周</b> 别上头做装；血法师黄装三合一，价格会很贵</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>数值依据 1.0 早期补丁说明（草稿版，非最终）；技能阶梯与词条池依据 0.5.5 数据。开服后以游戏内描述为准。</span>
+    <span>目标：先活下来，再谈伤害。</span>
+  </footer>
+
+</div>
+<style>
+  .site-back{position:fixed;right:16px;bottom:16px;z-index:99;display:inline-flex;align-items:center;
+    gap:5px;padding:8px 14px;border-radius:999px;background:#c0392b;color:#fff !important;
+    font-size:12.5px;font-family:system-ui,"Microsoft YaHei",sans-serif;text-decoration:none;
+    box-shadow:0 4px 16px rgba(0,0,0,.4);opacity:.9;transition:opacity .15s,transform .15s}
+  .site-back:hover{opacity:1;transform:translateY(-1px);text-decoration:none}
+  @media print{.site-back{display:none}}
+</style>
+<a href="/guides/" class="site-back">返回站点</a>
+</body>
+</html>

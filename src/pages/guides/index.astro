@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../../lib/format';
+
+const guides = (await getCollection('guides', (e) => !e.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Base title="游戏攻略 · 我的主页" description="开荒资源分配、Boss 战拆解、卡关排查。">
+  <h1 class="page-title reveal" style="--i:0">游戏攻略</h1>
+  <p class="page-sub reveal" style="--i:1">
+    不写流程攻略，只写方法：为什么这么做，什么时候该换个思路。
+  </p>
+
+  <div class="tool-grid">
+    <a
+      href="/poe2/bloodmage-cheatsheet.html"
+      class="tool-card reveal"
+      style="--i:2"
+    >
+      <span class="tool-label">速查卡</span>
+      <h3>血法师 · 物理腐血流 1.0 开荒速查</h3>
+      <p>升华顺序、技能三段、词条优先级、四条红线。一页看完，A4 可直接打印贴墙。</p>
+    </a>
+    <a href="/poe2/gear-checklist.html" class="tool-card reveal" style="--i:3">
+      <span class="tool-label">交互清单</span>
+      <h3>天赋 / 装备 / 属性 体检清单</h3>
+      <p>点一下打勾，进度自动存在浏览器里。换装、过完一章、觉得变脆时，各过一遍。</p>
+    </a>
+  </div>
+
+  {
+    guides.length === 0 ? (
+      <p class="empty">
+        暂无文章。上面两份工具页先看着，写新的会出现在这里。
+      </p>
+    ) : (
+      <div class="list">
+        {guides.map((post, idx) => (
+          <a
+            href={`/guides/${post.id}/`}
+            class="list-item reveal"
+            style={`--i:${idx % 5}`}
+          >
+            <span class="item-title">{post.data.title}</span>
+            <p class="item-desc">{post.data.description}</p>
+            <div class="item-meta">
+              <span class="tag">{post.data.game}</span>
+              {post.data.tags.map((tag) => (
+                <span>{tag}</span>
+              ))}
+              <span>{formatDate(post.data.date)}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    )
+  }
+</Base>

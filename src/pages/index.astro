@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../lib/format';
+
+const guides = (await getCollection('guides', (e) => !e.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const notes = (await getCollection('notes', (e) => !e.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+type Item = {
+  title: string;
+  desc: string;
+  href: string;
+  date: Date;
+  kind: string;
+};
+
+const recent: Item[] = [
+  ...guides.map((g) => ({
+    title: g.data.title,
+    desc: g.data.description,
+    href: `/guides/${g.id}/`,
+    date: g.data.date,
+    kind: '攻略',
+  })),
+  ...notes.map((n) => ({
+    title: n.data.title,
+    desc: n.data.description,
+    href: `/notes/${n.id}/`,
+    date: n.data.date,
+    kind: '笔记',
+  })),
+]
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, 5);
+---
+
+<Base title="我的主页 · 游戏攻略与学习笔记">
+  <section class="hero">
+    <div class="eyebrow reveal" style="--i:0">个人主页</div>
+    <h1 class="reveal" style="--i:1">把踩过的坑，写成能复用的东西</h1>
+    <p class="reveal" style="--i:2">
+      游戏卡关时的拆解思路，备考路上验证过的方法。这里只放我自己真正用过、而且还在用的内容。
+    </p>
+  </section>
+
+  <div class="entry-grid">
+    <a href="/guides/" class="entry-card reveal" style="--i:3">
+      <h2>游戏攻略</h2>
+      <p>《流放之路2》血法师开荒速查卡与天赋装备体检清单，都是能直接照着用的工具。</p>
+      <span class="entry-count">
+        2 个工具{guides.length > 0 ? ` · ${guides.length} 篇文章` : ''}
+      </span>
+    </a>
+    <a href="/notes/" class="entry-card reveal" style="--i:4">
+      <h2>学习笔记</h2>
+      <p>高数、英语、错题本，还有新概念背诵的逐日排期。备考路上试过并留下的方法。</p>
+      <span class="entry-count">{notes.length} 篇笔记 · 2 个工具</span>
+    </a>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>最近更新</h2>
+    </div>
+    <div class="list">
+      {
+        recent.map((item, idx) => (
+          <a href={item.href} class="list-item reveal" style={`--i:${idx % 4}`}>
+            <span class="item-title">{item.title}</span>
+            <p class="item-desc">{item.desc}</p>
+            <div class="item-meta">
+              <span class="tag">{item.kind}</span>
+              <span>{formatDate(item.date)}</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>

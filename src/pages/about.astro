@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="关于 · 我的主页" description="关于这个站点和它的作者。">
+  <h1 class="page-title reveal" style="--i:0">关于</h1>
+  <p class="page-sub reveal" style="--i:1">这个站是谁做的，为什么做。</p>
+
+  <div class="prose reveal" style="--i:2">
+    <h2>我是谁</h2>
+    <p>
+      计算机专业在读，喜欢把玩明白的东西记下来。写代码、打游戏、备考，这三件事占了我大部分时间。
+    </p>
+    <p>
+      这个站点是我的笔记本公开版：好用的留下来，没用的删掉，剩下的就是你现在看到的。
+    </p>
+
+    <h2>为什么做这个站</h2>
+    <p>
+      以前攻略和学习方法散在备忘录、聊天记录和各种截图里，过一个月就再也找不到了。
+      放到网上有个好处：写的时候必须把话说清楚，说不清楚的地方，就是自己没想明白的地方。
+    </p>
+
+    <h2>这个站怎么搭的</h2>
+    <ul>
+      <li>框架：Astro，内容全部是 Markdown 文件</li>
+      <li>托管：Cloudflare Pages，推送代码自动构建部署</li>
+      <li>没有数据库、没有后端，纯静态，所以快，而且免费</li>
+    </ul>
+    <p>
+      想加一篇新文章，只需要在 <code>src/content</code> 下新建一个 <code>.md</code> 文件，写个标题和日期，推上去就发布了。
+    </p>
+
+    <h2>联系</h2>
+    <p>邮箱：<code>you@example.com</code>（记得改成你自己的）</p>
+  </div>
+</Base>

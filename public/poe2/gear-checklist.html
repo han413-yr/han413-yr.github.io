@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POE2 血法师 · 天赋 / 装备 / 属性 体检清单</title>
+<style>
+  :root{
+    --bg:#14100f; --bg2:#1c1615; --card:#1f1917;
+    --line:#332824; --line2:#453430;
+    --txt:#ece5e1; --dim:#9d8f89; --dim2:#6f625d;
+    --blood:#c0392b; --blood2:#e05a48;
+    --gold:#c9a227; --spirit:#7b8fd4; --res:#4aa3a0; --green:#5f9e6b;
+    --r:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt); font-size:14px; line-height:1.6;
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:32px 24px 80px}
+
+  header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+  h1{font-size:25px;font-weight:700;letter-spacing:.4px;line-height:1.3}
+  h1 span{color:var(--blood2)}
+  .sub{color:var(--dim);font-size:13px;margin-top:6px}
+  .status{
+    margin-top:14px;padding:12px 14px;border-radius:var(--r);
+    background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.28);
+    font-size:12.5px;color:#d9b7b1;line-height:1.7;
+  }
+  .status b{color:#f0c9c2}
+
+  .bar{
+    position:sticky;top:0;z-index:20;background:rgba(20,16,15,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    padding:10px 24px;margin:0 -24px 26px;
+  }
+  .bar-in{max-width:932px;margin:0 auto;display:flex;align-items:center;gap:14px;font-size:12px;color:var(--dim)}
+  .track{flex:1;height:5px;border-radius:3px;background:#2a221f;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--blood),var(--blood2));transition:width .3s}
+  .cnt{font-variant-numeric:tabular-nums;color:var(--txt);font-weight:600}
+  .reset{background:none;border:1px solid var(--line2);color:var(--dim2);font-size:11px;padding:3px 9px;border-radius:6px;cursor:pointer}
+  .reset:hover{color:var(--txt);border-color:var(--dim2)}
+
+  section{margin-bottom:34px}
+  .sec-h{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin-bottom:4px}
+  .sec-n{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--blood2);
+    border:1px solid rgba(192,57,43,.4);padding:2px 8px;border-radius:4px}
+  .sec-t{font-size:18px;font-weight:700}
+  .sec-c{font-size:11.5px;color:var(--dim2);margin-left:auto;font-variant-numeric:tabular-nums}
+  .sec-d{font-size:12.5px;color:var(--dim);margin:5px 0 16px}
+  .sec-d b{color:#dbc9c3;font-weight:600}
+
+  .grp{margin-bottom:18px}
+  .grp-h{
+    font-size:11.5px;font-weight:600;color:var(--dim2);letter-spacing:.8px;
+    padding:0 0 7px 2px;border-bottom:1px solid var(--line);margin-bottom:2px;
+  }
+  .grp-h em{font-style:normal;color:var(--blood2);margin-right:7px;font-weight:700}
+
+  .list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+    border-top:none;border-radius:0 0 var(--r) var(--r)}
+  .row{
+    display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid #271f1c;
+    cursor:pointer;transition:background .12s;align-items:flex-start;
+  }
+  .row:last-child{border-bottom:none}
+  .row:hover{background:#241d1a}
+  .box{
+    width:15px;height:15px;flex:0 0 15px;border:1.5px solid var(--line2);border-radius:4px;
+    margin-top:3px;position:relative;transition:.15s;
+  }
+  .row.done .box{background:var(--blood);border-color:var(--blood)}
+  .row.done .box::after{
+    content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  .body{flex:1;min-width:0}
+  .t{font-size:13px;font-weight:600;line-height:1.55}
+  .row.done .t{opacity:.45;text-decoration:line-through;text-decoration-color:var(--dim2)}
+  .d{font-size:12px;color:var(--dim);margin-top:3px;line-height:1.65}
+  .row.done .d{opacity:.4}
+  .d b{color:#cbbab4;font-weight:600}
+
+  .badge{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;
+    margin-left:7px;vertical-align:1px;white-space:nowrap}
+  .b-pt{background:rgba(201,162,39,.13);color:var(--gold);border:1px solid rgba(201,162,39,.3)}
+  .b-sp{background:rgba(123,143,212,.13);color:var(--spirit);border:1px solid rgba(123,143,212,.3)}
+  .b-rs{background:rgba(74,163,160,.13);color:var(--res);border:1px solid rgba(74,163,160,.3)}
+  .b-lf{background:rgba(95,158,107,.13);color:var(--green);border:1px solid rgba(95,158,107,.3)}
+  .b-ch{background:rgba(224,90,72,.12);color:var(--blood2);border:1px solid rgba(224,90,72,.3)}
+  .b-no{background:rgba(255,255,255,.05);color:#b9a9a3;border:1px solid var(--line2)}
+
+  .note{background:var(--bg2);border-left:2px solid var(--line2);border-radius:0 8px 8px 0;
+    padding:12px 15px;margin:14px 0 0;font-size:12.5px;color:var(--dim);line-height:1.75}
+  .note b{color:var(--txt);font-weight:600}
+  .note.warn{border-left-color:var(--blood);background:rgba(192,57,43,.06);color:#d3b6b0}
+  .note.warn b{color:#f2cfc8}
+  .note h4{font-size:12px;color:var(--txt);margin-bottom:4px}
+
+  footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;
+    font-size:11.5px;color:var(--dim2);line-height:1.9}
+
+  @media (max-width:640px){
+    .wrap{padding:20px 14px 60px}
+    .bar{margin:0 -14px 20px;padding:10px 14px}
+    .sec-c{margin-left:0;width:100%}
+  }
+
+  @media print{
+    :root{--bg:#fff;--bg2:#fafafa;--card:#fff;--line:#d8d8d8;--line2:#c4c4c4;
+      --txt:#1a1a1a;--dim:#555;--dim2:#777}
+    body{background:#fff;font-size:10pt;line-height:1.45}
+    .wrap{max-width:none;padding:0}
+    .bar{display:none}
+    header{border-bottom:1px solid #ccc;padding-bottom:9px;margin-bottom:12px}
+    h1{font-size:16pt}
+    .status{background:#f4f4f4;border:1px solid #ddd;color:#444}
+    .status b{color:#000}
+    .list{background:#fff;border-color:#ccc;page-break-inside:auto}
+    .row{page-break-inside:avoid;border-bottom:1px solid #eee}
+    .row:hover{background:#fff}
+    .row.done .t{opacity:1;text-decoration:none}
+    .row.done .d{opacity:1}
+    .row.done .box{background:#fff;border-color:#999}
+    .box{border-color:#999;border-radius:2px}
+    .badge{border:1px solid #bbb;background:#f7f7f7 !important;color:#333 !important}
+    section{page-break-inside:avoid}
+    .note{background:#fafafa;color:#444}
+    .note b{color:#000}
+    footer{color:#666}
+    @page{margin:12mm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>血法师 · <span>天赋 / 装备 / 属性 体检清单</span></h1>
+  <div class="sub">《流放之路2》1.0 · 点一下打勾，进度自动存在浏览器里</div>
+  <div class="status">
+    <b>为什么这份清单现在就能用</b>：1.0 把天赋树从 300 多点重构到约 70 个核心大点，节点名到 12 月 11 日才公开，所以这里不写节点名，只写<b>「可验证的状态」</b>——你能在游戏里一眼看出有没有做到。开服后节点名会改，这些判断标准不会改。
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar-in">
+    <span>完成度</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="cnt" id="cnt">0 / 0</span>
+    <button class="reset" id="reset">清空</button>
+  </div>
+</div>
+
+<div id="app"></div>
+
+<div class="note warn" style="margin-top:30px">
+  <h4>关于「属性点」——先纠正一个常见的误解</h4>
+  PoE2 <b>没有独立的属性点可以分配</b>。力量 / 敏捷 / 智力只来自两处：天赋树上的属性小点、以及装备上的属性词缀。
+  所以这一节不是「怎么分配属性点」，而是<b>「你的属性是否满足需求」</b>——技能宝石有属性门槛，够不到就装不上，这比伤害低要致命得多。
+  血法师的物理法术以智力为主，但如果你用了带力量需求的辅助宝石，就会突然卡住。
+</div>
+
+<footer>
+  判断标准来源：占血术（生命消耗 = 魔力消耗）、生命残迹（击杀 25% / 命中每 3 秒）、腐化之血（高频触发，上限为敌人最大生命一半）三条 1.0 已确认机制。<br>
+  绝对数值（生命上限、抗性百分比）随版本调整，本清单只写「是否达标」，不写具体数字，避免开服后整份作废。<br>
+  先活下来，再谈伤害。
+</footer>
+
+</div>
+
+<script>
+const DATA = [
+{
+  id:'tree', tag:'天赋', title:'天赋树',
+  desc:'按阶段推进。<b>每一阶段的核心问题只有一个：我的点数是不是过度集中在伤害上。</b>',
+  groups:[
+    { name:'阶段 1 · 1–20 级（还没升华）', rows:[
+      {t:'点满第一条生命主干', d:'优先「同时给生命和伤害」的节点。这个阶段伤害主要来自技能等级和武器，不来自天赋。', b:['lf','生存']},
+      {t:'点了 1 个施法速度大点', d:'不用多，一个就够。施法速度是血法师唯一「既是输出又是续航」的属性。', b:['ch','伤害']},
+      {t:'确认没点任何能量护盾大点', d:'护盾是巫妖（Lich）的路线。血法师堆护盾只在点了「绯红之力」把护盾转成额外生命之后才有意义。', b:['no','自检']},
+      {t:'确认没点混沌伤害 / 持续伤害节点', d:'腐化之血不是持续伤害，吃不到这些加成。混沌节点是给巫妖的灵魂汲取流派的。', b:['no','自检']},
+      {t:'天赋点总数里，纯伤害节点不超过一半', d:'数一遍。超了就在下一轮补生存。', b:['no','自检']}
+    ]},
+    { name:'阶段 2 · 20–40 级（第一次升华后）', rows:[
+      {t:'升华第一点投给了活力虹吸', d:'生命偷取。跳过这一点，后面每一步都是自杀——占血术让你的技能直接吃血。', b:['ch','关键']},
+      {t:'拿到 Exsanguinate，并确认它的标签是「物理」', d:'开服第一件事就是看技能标签。它决定你后面所有词缀该堆什么。', b:['ch','关键']},
+      {t:'找到物理法术簇，点上第一个大点', d:'1.0 在女巫 / 术士起始区新增了 23 个「物理法术 + 钉刺」相关被动，优先在这一簇里挑。', b:['pt','新内容']},
+      {t:'点上了「物理法术 + 钉刺」簇里的第 2 个大点', d:'钉刺能把敌人定住，让你安全地持续输出——这正是血法师最需要的控制。', b:['pt','新内容']},
+      {t:'生命类节点仍占总数一半以上', d:'这一阶段还不能让伤害反超生存。', b:['no','自检']}
+    ]},
+    { name:'阶段 3 · 40–55 级（第四章）', rows:[
+      {t:'天赋里已经有 3 个以上生命大点', d:'不是 3 个生命小点，是 3 个大点。', b:['lf','生存']},
+      {t:'施法速度累计 2 个大点', d:'', b:['ch','伤害']},
+      {t:'抗性已经改由装备承担，不再靠天赋补', d:'天赋点花在抗性上是最亏的用法，装备能解决的就别占点数。', b:['no','自检']},
+      {t:'第四章的纹身三选一已领取', d:'每个给 +5% 抗性或 +5 属性，缺抗性就选抗性。', b:['rs','永久']}
+    ]},
+    { name:'阶段 4 · 55–70 级（第五、六章）', rows:[
+      {t:'天赋伤害占比提升到 55% 左右', d:'', b:['ch','伤害']},
+      {t:'再次确认没有误点 Withering Collapse', d:'这个 Keystone 会让你完全无法造成持续伤害。对腐化之血流派是自废武功，看到攻略推荐它可以直接关掉。', b:['no','关键']},
+      {t:'生命池已经能扛住同图金怪的一次爆发', d:'这是唯一有效的生存测试，不用看数字。扛不住就回去补生命，别硬冲。', b:['lf','生存']}
+    ]},
+    { name:'阶段 5 · 异界（70 级以上）', rows:[
+      {t:'先补生存，再谈输出', d:'能扛住一次金怪爆发之前，任何伤害提升都是浪费——因为你打不出来。', b:['lf','生存']},
+      {t:'舆图天赋先点生存与掉落，不点纯伤害', d:'1.0 的舆图天赋只剩约 70 个点，每一个都稀缺。前 10 点全给生存和掉落最划算。', b:['pt','异界']},
+      {t:'洗点前先算过成本', d:'洗一点 250 金币。改 5 个点就是 1250 金币，够买一件像样的黄装。', b:['no','自检']}
+    ]},
+    { name:'武器套装点 · 24 点四段分支', rows:[
+      {t:'生命 / 生命回复分支：10 点', d:'两段末梢，每段约「2 小点 + 1 大点」。生命节点通常在树的边缘，天然适合放这里。', b:['lf','10 点']},
+      {t:'物理法术伤害分支：8 点', d:'围绕 1～2 个物理大点铺开。优先在新增的 23 个物理法术被动里挑。', b:['ch','8 点']},
+      {t:'施法速度分支：4 点', d:'接在法术伤害簇的外侧。', b:['ch','4 点']},
+      {t:'消耗 / 抗性补丁：2 点', d:'不用急着点完。留到开服后看清具体缺口（技能消耗太高、混沌抗差一点）再补。', b:['rs','2 点']},
+      {t:'确认这 24 点全部落在「末梢」，没有铺主干路径', d:'武器套装点绑在某套武器上，如果用它铺中间路径，切武器时后面的节点会全部失效。主干必须用普通点。', b:['no','关键']}
+    ]}
+  ]
+},
+{
+  id:'gear', tag:'装备', title:'装备达标线',
+  desc:'不看「装备好不好」，只看<b>「这个部位有没有达到最低要求」</b>。每一项都是能在背包里一眼确认的。',
+  groups:[
+    { name:'武器 / 副手', rows:[
+      {t:'武器上有「+法术技能等级」或「+物理法术等级」', d:'这是全身最值钱的一条词缀，一条能顶半件装备。两条都有就是极品。', b:['ch','核心']},
+      {t:'确认武器上没有「附加物理伤害」', d:'这个勾表示你已经检查过、确认没有。附加物理伤害只作用于武器攻击，对法术无效——这是这套构筑里最容易花冤枉钱的地方。', b:['no','自检']},
+      {t:'副手有法术伤害 + 生命', d:'副手（专注 / 盾）优先法术伤害和生命，抗性其次。', b:['lf','生存']}
+    ]},
+    { name:'护甲四件', rows:[
+      {t:'胸甲有生命词缀', d:'没有生命的胸甲不要穿，这是底线。第二条优先混沌抗。', b:['lf','底线']},
+      {t:'头盔有生命 + 抗性', d:'', b:['lf','生存']},
+      {t:'手套有生命 + 施法速度', d:'施法速度对手套来说比伤害词缀更值。', b:['lf','生存']},
+      {t:'鞋有移动速度 ≥ 20% + 生命', d:'血法师的打法是「打几秒 → 走位 → 再打」，移速直接换算成生存时间。开荒期一双移速鞋比一件好胸甲有用。', b:['lf','优先']}
+    ]},
+    { name:'饰品三件', rows:[
+      {t:'腰带：生命 + 抗性 +（生命回复速率）', d:'', b:['lf','生存']},
+      {t:'两颗戒指都有生命 + 抗性', d:'戒指是补抗性的主力，别拿它堆纯伤害。', b:['rs','抗性']},
+      {t:'项链有「+法术技能等级」或精魂 + 生命', d:'项链是唯一能同时给技能等级和精魂的位置，很关键。', b:['sp','核心']}
+    ]},
+    { name:'消耗品', rows:[
+      {t:'护符槽 6 格装满', d:'1.0 把护符槽从 3 个加到 6 个。对血法师这种脆皮，这是白送的六条保命保险，别空着。', b:['ch','新内容']},
+      {t:'生命药剂是当前可用的最高档', d:'档位在 4 / 10 / 16 / 23 级换。血瓶是你在「被迫躲技能、残迹断供」时唯一的回血手段。', b:['ch','关键']},
+      {t:'生命药剂带回复量 / 回复速率词缀', d:'充能靠击杀补得很快，你缺的是「一次能回多少」。', b:['ch','关键']},
+      {t:'全身没有一件是纯护盾装', d:'这个勾表示确认过。血法师不做护盾流，护盾只当额外血条。', b:['no','自检']}
+    ]}
+  ]
+},
+{
+  id:'stat', tag:'属性', title:'面板门槛',
+  desc:'每次换装、每章结束、每次觉得「怎么突然变脆了」，就把这一节过一遍。<b>九成的暴毙都能在这里找到原因。</b>',
+  groups:[
+    { name:'防御', rows:[
+      {t:'三元素抗性都到 75%', d:'每推进一幕都会加一层抗性惩罚，进异界时到最高档。开荒期死因第一位就是抗性缺口。', b:['rs','底线']},
+      {t:'混沌抗性 ≥ 0（最好为正）', d:'最容易被漏掉的一项。血法师死于混沌伤害的比例很高，而混沌抗在装备上出现得最少。', b:['rs','易漏']},
+      {t:'每章结束时检查过一次抗性面板', d:'不看面板就永远不知道自己缺多少。', b:['no','习惯']},
+      {t:'最大生命能扛住同图金怪的一次爆发', d:'唯一有效的测试方法。别用数字判断，用实战判断。', b:['lf','生存']},
+      {t:'移动速度 ≥ 20%', d:'低于这个数，你躲技能会变成挨打。', b:['lf','生存']}
+    ]},
+    { name:'功能', rows:[
+      {t:'所有技能宝石的属性需求都满足', d:'宝石有力量 / 敏捷 / 智力门槛，够不到就装不上。换辅助宝石时最容易突然卡住。', b:['pt','易漏']},
+      {t:'精魂已达 100（战役奖励全部拿到）', d:'来自第一章霜棘林 +30、第三章阿扎克沼泽 +30、第五六章约 +40。少一点就少一份持续增益。', b:['sp','累积']},
+      {t:'药剂充能不会打空', d:'如果经常出现「想喝血瓶但没充能」，说明你击杀效率不够或者药剂消耗太高。', b:['ch','习惯']},
+      {t:'技能生命消耗在可承受范围内', d:'占血术让技能消耗生命。「降低技能消耗」词缀对你等于减伤。如果连续施法时血线稳定下滑，就是消耗太高了。', b:['ch','核心']}
+    ]}
+  ]
+}
+];
+
+const KEY = 'poe2-gear-checklist-v1';
+let state = {};
+try{ state = JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ state = {}; }
+
+const app = document.getElementById('app');
+let total = 0;
+
+DATA.forEach(sec=>{
+  const el = document.createElement('section');
+  let html = `<div class="sec-h"><span class="sec-n">${sec.tag}</span><span class="sec-t">${sec.title}</span><span class="sec-c" data-count="${sec.id}"></span></div><div class="sec-d">${sec.desc}</div>`;
+  sec.groups.forEach((g, gi)=>{
+    html += `<div class="grp"><div class="grp-h"><em>${String(gi+1).padStart(2,'0')}</em>${g.name}</div><div class="list">`;
+    g.rows.forEach((r, ri)=>{
+      const id = `${sec.id}-${gi}-${ri}`;
+      total++;
+      const done = !!state[id];
+      const badges = (r.b||[]).map(([c,t])=>`<span class="badge b-${c}">${t}</span>`).join('');
+      html += `<div class="row ${done?'done':''}" data-id="${id}">
+        <span class="box"></span>
+        <div class="body"><div class="t">${r.t}${badges}</div>${r.d?`<div class="d">${r.d}</div>`:''}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  el.innerHTML = html;
+  app.appendChild(el);
+});
+
+function refresh(){
+  const n = Object.keys(state).filter(k=>state[k]).length;
+  document.getElementById('cnt').textContent = n + ' / ' + total;
+  document.getElementById('fill').style.width = (n/total*100) + '%';
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const sid = el.dataset.count;
+    const rows = [...document.querySelectorAll(`.row[data-id^="${sid}-"]`)];
+    const d = rows.filter(r=>r.classList.contains('done')).length;
+    el.textContent = d + ' / ' + rows.length;
+  });
+}
+
+app.addEventListener('click', e=>{
+  const row = e.target.closest('.row[data-id]');
+  if(!row) return;
+  const id = row.dataset.id;
+  state[id] = !state[id];
+  row.classList.toggle('done', state[id]);
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  refresh();
+});
+
+document.getElementById('reset').addEventListener('click', ()=>{
+  if(!confirm('清空所有打勾记录？')) return;
+  state = {};
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  document.querySelectorAll('.row.done').forEach(r=>r.classList.remove('done'));
+  refresh();
+});
+
+refresh();
+</script>
+<style>
+  .site-back{position:fixed;right:16px;bottom:16px;z-index:99;display:inline-flex;align-items:center;
+    gap:5px;padding:8px 14px;border-radius:999px;background:#c0392b;color:#fff !important;
+    font-size:12.5px;font-family:system-ui,"Microsoft YaHei",sans-serif;text-decoration:none;
+    box-shadow:0 4px 16px rgba(0,0,0,.4);opacity:.9;transition:opacity .15s,transform .15s}
+  .site-back:hover{opacity:1;transform:translateY(-1px);text-decoration:none}
+  @media print{.site-back{display:none}}
+</style>
+<a href="/guides/" class="site-back">返回站点</a>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>新概念词汇 · FSRS 记忆训练</title>
+<link rel="stylesheet" href="css/app.css">
+<style>
+  /* 站点返回入口：仅此一处新增，不影响应用自身样式 */
+  .site-home{display:inline-flex;align-items:center;gap:5px;flex:none;height:32px;padding:0 10px;
+    border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink2);
+    font-size:12.5px;text-decoration:none;letter-spacing:.2px;transition:.18s}
+  .site-home:hover{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
+  .site-home .ar{font-size:15px;line-height:1;margin-top:-1px}
+  @media (max-width:620px){.site-home{padding:0 8px}.site-home .lb{display:none}}
+  @media print{.site-home{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="site-home" href="/notes/" title="返回学习笔记"><span class="ar">‹</span><span class="lb">站点</span></a>
+    <div class="brand">
+      <span class="brand-mark">NCE</span>
+      <span class="brand-text">新概念词汇<em>FSRS 记忆训练</em></span>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-nav="home" class="on">今日</button>
+      <button data-nav="stats">统计</button>
+      <button data-nav="errors">错词本<i class="dot" id="errDot"></i></button>
+      <button data-nav="browse">词库</button>
+      <button data-nav="settings">设置</button>
+    </nav>
+    <button class="icon-btn" id="themeBtn" title="切换明暗">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-home" class="view"></section>
+  <section id="view-study" class="view hidden"></section>
+  <section id="view-stats" class="view hidden"></section>
+  <section id="view-errors" class="view hidden"></section>
+  <section id="view-browse" class="view hidden"></section>
+  <section id="view-settings" class="view hidden"></section>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <button class="modal-x" id="modalX">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="data/deck.js"></script>
+<script src="js/fsrs.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
