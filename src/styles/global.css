@@ -210,8 +210,9 @@ img {
   position: absolute;
   left: 11px;
   right: 11px;
-  bottom: 1px;
-  height: 1px;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 1px;
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: 0 50%;
@@ -277,12 +278,11 @@ main {
 /* ---------------- 首屏 ---------------- */
 
 .hero h1 {
-  font-size: clamp(29px, 4.6vw, 41px);
-  line-height: 1.26;
-  font-weight: 600;
-  letter-spacing: -0.022em;
-  margin: 0 0 20px;
-  text-wrap: balance;
+  font-size: 34px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
 }
 
 .hero p {
@@ -346,22 +346,26 @@ main {
 
 .entry-card:hover {
   text-decoration: none;
-  transform: translateY(-3px);
+  transform: translateY(-6px);
   border-color: var(--border-strong);
+  box-shadow: 0 2px 4px rgba(26, 25, 23, 0.04), 0 18px 40px -24px rgba(26, 25, 23, 0.28);
+}
+
+html[data-theme='dark'] .entry-card:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 20px 44px -26px rgba(0, 0, 0, 0.8);
 }
 
 .entry-card:hover::after {
-  transform: translate(2px, -2px);
+  transform: translate(4px, -4px) scale(1.15);
   color: var(--accent);
   opacity: 1;
 }
 
 .entry-card h2 {
-  font-size: 16.5px;
-  margin: 0 0 8px;
+  font-size: 17px;
+  margin: 0 0 6px;
   color: var(--text);
   font-weight: 600;
-  letter-spacing: -0.005em;
 }
 
 .entry-card p {
@@ -437,6 +441,7 @@ main {
   display: block;
   padding: 20px 0;
   border-bottom: 1px solid var(--border);
+  transition: background-color 0.3s var(--ease);
 }
 
 .list-item:last-child {
@@ -445,6 +450,7 @@ main {
 
 .list-item:hover {
   text-decoration: none;
+  background-color: color-mix(in srgb, var(--bg-soft) 70%, transparent);
 }
 
 .item-title {
@@ -495,11 +501,11 @@ main {
 /* ---------------- 页面标题 ---------------- */
 
 .page-title {
-  font-size: clamp(25px, 3.4vw, 31px);
-  font-weight: 600;
-  letter-spacing: -0.022em;
-  line-height: 1.3;
-  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin: 0 0 8px;
 }
 
 .page-sub {
@@ -519,12 +525,11 @@ main {
 }
 
 .article-header h1 {
-  font-size: clamp(26px, 3.8vw, 33px);
-  line-height: 1.34;
-  margin: 0 0 18px;
-  font-weight: 600;
-  letter-spacing: -0.022em;
-  text-wrap: balance;
+  font-size: 30px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .prose {
@@ -535,12 +540,11 @@ main {
 
 .prose h2 {
   position: relative;
-  font-size: 20.5px;
+  font-size: 21px;
   line-height: 1.5;
-  margin: 56px 0 16px;
+  margin: 48px 0 14px;
   padding-left: 16px;
   font-weight: 600;
-  letter-spacing: -0.012em;
   scroll-margin-top: 84px;
 }
 
@@ -777,6 +781,7 @@ main {
   inset: 0 0 auto 0;
   height: 2px;
   background: linear-gradient(90deg, var(--accent), var(--gold));
+  box-shadow: 0 0 12px -2px color-mix(in srgb, var(--accent) 60%, transparent);
   transform: scaleX(0);
   transform-origin: 0 50%;
   z-index: 40;
@@ -785,7 +790,7 @@ main {
 
 html.js-ready .reveal {
   opacity: 0;
-  transform: translateY(11px);
+  transform: translateY(26px);
 }
 
 html.js-ready .reveal.in {
@@ -795,21 +800,72 @@ html.js-ready .reveal.in {
 
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
-    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-    transition-delay: calc(var(--i, 0) * 55ms);
+    transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    transition-delay: calc(var(--i, 0) * 90ms);
   }
 
   body {
-    animation: page-in 0.3s ease both;
+    animation: page-in 0.5s ease both;
+  }
+
+  /* 区块标题的细线从左展开 */
+  .section-head h2::after {
+    transform-origin: 0 50%;
+    animation: line-in 1s var(--ease) 0.15s both;
+  }
+
+  /* 正文段落标题的色块轻微生长 */
+  .prose h2::before {
+    animation: bar-in 0.5s var(--ease) both;
+  }
+
+  /* 主题切换时的圆形扩散 */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: theme-wipe 0.62s cubic-bezier(0.4, 0, 0.2, 1) both;
   }
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes line-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes bar-in {
+  from {
+    transform: scaleY(0.2);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes theme-wipe {
+  from {
+    clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 0%));
+  }
+  to {
+    clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 0%));
   }
 }
 
@@ -817,6 +873,11 @@ html.js-ready .reveal.in {
   html.js-ready .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .section-head h2::after,
+  .prose h2::before {
+    animation: none;
   }
 
   .list-item:hover .item-title {
@@ -853,8 +914,13 @@ html.js-ready .reveal.in {
 
 .tool-card:hover {
   text-decoration: none;
-  transform: translateY(-3px);
+  transform: translateY(-6px);
   border-color: var(--border-strong);
+  box-shadow: 0 2px 4px rgba(26, 25, 23, 0.04), 0 18px 40px -24px rgba(26, 25, 23, 0.28);
+}
+
+html[data-theme='dark'] .tool-card:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 20px 44px -26px rgba(0, 0, 0, 0.8);
 }
 
 .tool-card h3 {
@@ -897,7 +963,7 @@ html.js-ready .reveal.in {
   }
 
   .hero h1 {
-    font-size: 27px;
+    font-size: 26px;
   }
 
   .hero p {
@@ -928,7 +994,7 @@ html.js-ready .reveal.in {
   }
 
   .page-title {
-    font-size: 24px;
+    font-size: 23px;
   }
 
   .page-sub {
@@ -936,7 +1002,7 @@ html.js-ready .reveal.in {
   }
 
   .article-header h1 {
-    font-size: 25px;
+    font-size: 24px;
   }
 
   .article-header {
@@ -950,8 +1016,8 @@ html.js-ready .reveal.in {
   }
 
   .prose h2 {
-    font-size: 19px;
-    margin-top: 44px;
+    font-size: 20px;
+    margin-top: 40px;
   }
 
   .prose table {
@@ -1012,4 +1078,15 @@ html.js-ready .reveal.in {
     gap: 10px;
     margin: 24px 0 38px;
   }
+}
+
+/* ---------------- 主题切换：关闭自身颜色过渡，交给 view transition ---------------- */
+
+html.vt,
+html.vt body {
+  transition: none !important;
+}
+
+html.vt * {
+  transition: none !important;
 }

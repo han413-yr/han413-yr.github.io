@@ -117,13 +117,35 @@ const isActive = (href: string) =>
     </footer>
 
     <script is:inline>
-      document.getElementById('theme-toggle')?.addEventListener('click', function () {
+      document.getElementById('theme-toggle')?.addEventListener('click', function (e) {
         var root = document.documentElement;
         var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
+
         try {
           localStorage.setItem('theme', next);
-        } catch (e) {}
+        } catch (err) {}
+
+        function apply() {
+          root.setAttribute('data-theme', next);
+        }
+
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!document.startViewTransition || reduce) {
+          apply();
+          return;
+        }
+
+        /* 从点击处扩散出新主题；期间关掉自己的颜色过渡，避免双重动画 */
+        root.style.setProperty('--vt-x', (e.clientX || window.innerWidth - 30) + 'px');
+        root.style.setProperty('--vt-y', (e.clientY || 0) + 'px');
+        root.classList.add('vt');
+
+        var vt = document.startViewTransition(apply);
+        vt.finished
+          .catch(function () {})
+          .then(function () {
+            root.classList.remove('vt');
+          });
       });
     </script>
 
