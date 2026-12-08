@@ -36,9 +36,36 @@ const recent: Item[] = [
 ]
   .sort((a, b) => b.date.valueOf() - a.date.valueOf())
   .slice(0, 5);
+
+const tools = [
+  {
+    href: '/poe2/bloodmage-cheatsheet.html',
+    title: '血法师 · 物理腐血流 1.0 开荒速查',
+    desc: '升华顺序、技能三段、词条优先级、四条红线。一页看完，A4 可直接打印贴墙。',
+    kind: 'PoE2 · 速查卡',
+  },
+  {
+    href: '/poe2/gear-checklist.html',
+    title: '天赋 / 装备 / 属性 体检清单',
+    desc: '点一下打勾，进度自动存在浏览器里。换装、过完一章、觉得变脆时，各过一遍。',
+    kind: 'PoE2 · 交互清单',
+  },
+  {
+    href: '/tools/nec-review.html',
+    title: '新概念英语第一册 · 艾宾浩斯复习清单',
+    desc: '102 天逐日安排，学后第 1 / 2 / 4 / 7 / 15 / 30 天六轮回看，进度自动保存。',
+    kind: '英语 · 进度工具',
+  },
+  {
+    href: '/nce-vocab/index.html',
+    title: '新概念英语第一册 · 词汇记忆训练',
+    desc: '155 个词条按 FSRS 算法排复习，答错的进错词本，点一下能听发音。',
+    kind: '英语 · 每日工具',
+  },
+];
 ---
 
-<Base title="我的主页 · 游戏攻略与学习笔记">
+<Base title="我的主页 · 攻略工具与学习笔记">
   <section class="hero">
     <div class="eyebrow reveal" style="--i:0">个人主页</div>
     <h1 class="reveal" style="--i:1">把踩过的坑，写成能复用的东西</h1>
@@ -57,28 +84,51 @@ const recent: Item[] = [
     </a>
     <a href="/notes/" class="entry-card reveal" style="--i:4">
       <h2>学习笔记</h2>
-      <p>高数、英语、错题本，还有新概念背诵的逐日排期。备考路上试过并留下的方法。</p>
-      <span class="entry-count">{notes.length} 篇笔记 · 2 个工具</span>
+      <p>新概念英语的逐日复习排期，和一套按遗忘曲线推词的记忆训练。都是每天能用的工具。</p>
+      <span class="entry-count">
+        2 个工具{notes.length > 0 ? ` · ${notes.length} 篇笔记` : ''}
+      </span>
     </a>
   </div>
 
   <section class="section">
     <div class="section-head">
-      <h2>最近更新</h2>
+      <h2>工具</h2>
     </div>
     <div class="list">
       {
-        recent.map((item, idx) => (
-          <a href={item.href} class="list-item reveal" style={`--i:${idx % 4}`}>
-            <span class="item-title">{item.title}</span>
-            <p class="item-desc">{item.desc}</p>
+        tools.map((tool, idx) => (
+          <a href={tool.href} class="list-item reveal" style={`--i:${idx % 4}`}>
+            <span class="item-title">{tool.title}</span>
+            <p class="item-desc">{tool.desc}</p>
             <div class="item-meta">
-              <span class="tag">{item.kind}</span>
-              <span>{formatDate(item.date)}</span>
+              <span class="tag">{tool.kind}</span>
             </div>
           </a>
         ))
       }
     </div>
   </section>
+
+  {
+    recent.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <h2>最近更新</h2>
+        </div>
+        <div class="list">
+          {recent.map((item, idx) => (
+            <a href={item.href} class="list-item reveal" style={`--i:${idx % 4}`}>
+              <span class="item-title">{item.title}</span>
+              <p class="item-desc">{item.desc}</p>
+              <div class="item-meta">
+                <span class="tag">{item.kind}</span>
+                <span>{formatDate(item.date)}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
 </Base>

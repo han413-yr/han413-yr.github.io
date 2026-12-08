@@ -8,11 +8,11 @@ const notes = (await getCollection('notes', (e) => !e.data.draft)).sort(
 );
 ---
 
-<Base title="学习笔记 · 我的主页" description="高数、英语、错题本，备考期间整理出的复习路径。">
+<Base title="学习笔记 · 我的主页" description="新概念英语的复习排期与词汇记忆训练。">
   <div class="eyebrow reveal" style="--i:0">备考记录</div>
   <h1 class="page-title reveal" style="--i:1">学习笔记</h1>
   <p class="page-sub reveal" style="--i:2">
-    备考路上试过的办法，留下有效的，删掉没用的。方法比努力更影响结果。
+    目前是两个每天都能用的工具，进度都存在本地。写下的方法以后也会放在这里。
   </p>
 
   <div class="tool-grid">
@@ -40,7 +40,7 @@ const notes = (await getCollection('notes', (e) => !e.data.draft)).sort(
 
   {
     notes.length === 0 ? (
-      <p class="empty">还没有文章。</p>
+      <p class="empty">暂无文章。上面两个工具先用着，写新的会出现在这里。</p>
     ) : (
       <div class="list">
         {notes.map((post, idx) => (
