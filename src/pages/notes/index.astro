@@ -9,8 +9,9 @@ const notes = (await getCollection('notes', (e) => !e.data.draft)).sort(
 ---
 
 <Base title="学习笔记 · 我的主页" description="高数、英语、错题本，备考期间整理出的复习路径。">
-  <h1 class="page-title reveal" style="--i:0">学习笔记</h1>
-  <p class="page-sub reveal" style="--i:1">
+  <div class="eyebrow reveal" style="--i:0">备考记录</div>
+  <h1 class="page-title reveal" style="--i:1">学习笔记</h1>
+  <p class="page-sub reveal" style="--i:2">
     备考路上试过的办法，留下有效的，删掉没用的。方法比努力更影响结果。
   </p>
 
