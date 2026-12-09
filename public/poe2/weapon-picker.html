@@ -204,15 +204,21 @@
 </section>
 
 <section>
-  <div class="sec-h"><span class="sec-n">02</span><span class="sec-t">词缀优先级（从高到低）</span></div>
-  <div class="sec-d">按顺序找，<b>找到第 1 条就可以停止犹豫直接买</b>；第 4 条以下属于锦上添花。</div>
+  <div class="sec-h"><span class="sec-n">02</span><span class="sec-t">词缀优先级（已按 1.0 修正）</span></div>
+  <div class="sec-d">按顺序找，<b>找到第 1 条就可以停止犹豫直接买</b>；第 5 条以下属于锦上添花。</div>
+  <div class="note warn" style="margin:0 0 10px">
+    <b>1.0 改了词缀位置，这条比数值更重要：</b>「+ 技能等级」原本在<b>后缀</b>，1.0 全部挪到<b>前缀</b>，并且数值下调
+    ——法杖「+ 全部法术」+4（原 +6）、「+ 具体法术（含物理）」+5（原 +7）；魔杖 +3 / +4；法器 +1（原 +2）。
+    后果很直接：前缀只有 3 个位，<b>技能等级开始和伤害词缀抢位置</b>；后缀则被腾空，官方说会为法杖 / 魔杖 / 法器新增后缀（内容与数值尚未公布）。
+  </div>
   <div class="ladder">
-    <div class="lr top"><span class="n">1</span><div class="b"><div class="t">+ 所有法术技能等级</div><div class="d">单条最值钱。技能等级是乘法级收益，见到不要犹豫。 <b>全身最值得花钱的一条。</b></div></div><span class="w">核心</span></div>
-    <div class="lr top"><span class="n">2</span><div class="b"><div class="t">+ 物理法术技能等级</div><div class="d">和第 1 条叠加生效。两条同时出就是这版的极品。</div></div><span class="w">核心</span></div>
-    <div class="lr"><span class="n">3</span><div class="b"><div class="t">增加法术伤害 %</div><div class="d">注意是<b>法术伤害</b>，不是「增加物理伤害 %」——后者多半是本地词缀，只作用于武器攻击。</div></div><span class="w">高</span></div>
-    <div class="lr"><span class="n">4</span><div class="b"><div class="t">施法速度</div><div class="d">对你<b>双重收益</b>：既提高输出，又提高命中频率——而命中频率就是腐化之血和生命残迹的燃料。</div></div><span class="w">高</span></div>
-    <div class="lr"><span class="n">5</span><div class="b"><div class="t">降低技能消耗</div><div class="d">血法师专属<b>防御</b>词缀。占血术让生命消耗 = 魔力消耗，降消耗就是降你自己的掉血速度。</div></div><span class="w">中</span></div>
-    <div class="lr"><span class="n">6</span><div class="b"><div class="t">生命 / 抗性</div><div class="d">武器如果能出这两条，优先抗性。抗性缺口永远比伤害缺口致命。</div></div><span class="w">补位</span></div>
+    <div class="lr top"><span class="n">1</span><div class="b"><div class="t">+ 物理法术技能等级（前缀）</div><div class="d">你的流派最对口的一条。法杖上限 <b>+5</b>、魔杖 <b>+4</b>（0.5.5 时分别是 +7 / +5）。它和「+ 全部法术等级」同属一个词缀组，<b>两者只能二选一</b>——血法师选物理这条。</div></div><span class="w">核心</span></div>
+    <div class="lr top"><span class="n">2</span><div class="b"><div class="t">+ 所有法术技能等级（前缀）</div><div class="d">覆盖面广，但 1.0 被砍得更狠：法杖 +4、魔杖 +3。<b>覆盖广 ≠ 更适合你</b>，它加不到你真正的增益上，同组冲突时让位给第 1 条。</div></div><span class="w">核心</span></div>
+    <div class="lr"><span class="n">3</span><div class="b"><div class="t">增加 / 更多「法术物理伤害」（前缀）</div><div class="d">物理法术专属伤害前缀，0.5.5 法杖最高 T15 <b>209–238%</b>。1.0 把同类法术伤害前缀改成「更多（more）」——<b>如果这条也吃到，对你从加法变乘法，收益反而比旧版高</b>。官方未明说是否覆盖这一类，开服看物品说明。</div></div><span class="w">高</span></div>
+    <div class="lr"><span class="n">4</span><div class="b"><div class="t">增加法术伤害 %（通用）</div><div class="d">注意是<b>法术伤害</b>，不是「增加物理伤害 %」——后者多半是本地词缀，只作用于武器攻击。1.0 这条大概率已变成「more 对应类型」。</div></div><span class="w">高</span></div>
+    <div class="lr"><span class="n">5</span><div class="b"><div class="t">施法速度（后缀）</div><div class="d">对你<b>双重收益</b>：既提高输出，又提高命中频率——而命中频率就是腐化之血和生命残迹的燃料。1.0 后缀位被腾空，这条更容易出现了。</div></div><span class="w">高</span></div>
+    <div class="lr"><span class="n">6</span><div class="b"><div class="t">降低技能消耗（后缀）</div><div class="d">血法师专属<b>防御</b>词缀。占血术让生命消耗 = 魔力消耗，降消耗就是降你自己的掉血速度。</div></div><span class="w">中</span></div>
+    <div class="lr"><span class="n">7</span><div class="b"><div class="t">生命 / 抗性</div><div class="d">武器如果能出这两条，优先抗性。抗性缺口永远比伤害缺口致命。</div></div><span class="w">补位</span></div>
   </div>
   <div class="note warn">
     <b>三个陷阱词缀，看到就要警觉：</b>「附加物理伤害」只作用于武器攻击，对法术完全无效，最容易骗到走物理路线的玩家；「增加物理伤害 %」大概率同理；「+ 最大魔力」对你几乎没用——你不需要魔力池，你需要每次少付一点。
@@ -226,13 +232,13 @@
   <div class="tier">
     <div class="tc buy">
       <div class="l">必买</div>
-      <div class="c">有「+ 法术技能等级」或「+ 物理法术等级」</div>
-      <div class="a">一条就够，不用追两条。这是能带很久的武器。</div>
+      <div class="c">有「+ 物理法术技能等级」</div>
+      <div class="a">1.0 法杖上限 +5、魔杖 +4。它和「+ 全部法术等级」同组只能二选一，血法师选这条。</div>
     </div>
     <div class="tc may">
       <div class="l">可买</div>
-      <div class="c">「法术伤害 %」＋「施法速度」同时有</div>
-      <div class="a">没有技能等级时的过渡选择。两条缺一就再考虑。</div>
+      <div class="c">「法术物理伤害 %」＋「施法速度」同时有</div>
+      <div class="a">没有技能等级时的过渡选择。若前者已是「more」，价值上一个台阶。</div>
     </div>
     <div class="tc no">
       <div class="l">跳过</div>
@@ -254,12 +260,12 @@
     <div class="sg">
       <div class="h">20–45 级</div>
       <div class="m">拿到一条技能等级</div>
-      <div class="x">技能等级或物理法术等级，任一条即可。同时开始盯「降低技能消耗」。</div>
+      <div class="x">优选「+ 物理法术等级」，退而求其次「+ 全部法术等级」。同时开始盯「降低技能消耗」。</div>
     </div>
     <div class="sg">
       <div class="h">45 级以后</div>
-      <div class="m">双技能等级 + 施法速度</div>
-      <div class="x">这时候武器是你全身最值得投资的一件——它一件顶三件。</div>
+      <div class="m">技能等级 ＋ 物理伤害前缀</div>
+      <div class="x">1.0 里「双技能等级」不存在了（同组冲突），改成「等级 + 伤害% + 施法速度」三件套。</div>
     </div>
   </div>
 </section>
@@ -280,9 +286,11 @@
 </section>
 
 <footer>
-  词缀优先级来自 1.0 已确认机制：占血术（技能生命消耗 = 魔力消耗）、腐化之血（高频命中触发，上限为敌人最大生命一半）、生命残迹（命中每 3 秒必掉）。<br>
-  具体数值与词缀池可能随版本调整，本清单只定判断顺序，不写数值门槛。开服后在物品筛选框直接搜 <b>Physical</b>、<b>Spell</b>、<b>Cast Speed</b> 更准。<br>
-  先活下来，再谈伤害。
+  词缀池数据：poe2database / poe2way（0.5.5 Forbidden Rites 实测）。「物理法术」这一类专属词缀在 0.5.5 就已存在两条：
+  前缀「增加 X% 法术物理伤害」（法杖最高 T15 209–238%）、后缀「+X 全部物理法术技能等级」（法杖最高 +7）。<br>
+  1.0 的改动来源：官方 1.0.0 补丁说明（等级词缀改前缀、数值下调、法术伤害前缀改 more）+ pathofexile.gg 与 GetRekt 两篇独立汇总交叉验证。
+  官方明确写了「新词缀最终数值与法杖 / 魔杖 / 法器新增后缀尚未定稿」，开服后以游戏内物品说明为准。<br>
+  判断顺序不变：<b>物理法术等级 &gt; 物理法术伤害 &gt; 施法速度</b>。先活下来，再谈伤害。
 </footer>
 
 </div>
@@ -290,8 +298,8 @@
 <script>
 const ITEMS = [
   {t:'确认是法杖或魔杖＋专注', d:'剑 / 斧 / 锤 / 弓 直接跳过，不用继续看。'},
-  {t:'找到「+ 法术技能等级」或「+ 物理法术技能等级」', d:'这条决定它属于「必买」档。有就继续，没有才往下走。'},
-  {t:'没有技能等级时，确认同时有「法术伤害 %」＋「施法速度」', d:'两条缺一就不要买，宁可等下一次刷新。'},
+  {t:'找到「+ 物理法术技能等级」（前缀）', d:'1.0 上限：法杖 +5、魔杖 +4。它和「+ 全部法术等级」同组，出现两条说明你看错了对象。'},
+  {t:'没有等级时，确认有「法术物理伤害 %」＋「施法速度」', d:'前者是前缀、后者是后缀，两个位置不冲突，可以并存。缺一就不要买。'},
   {t:'逐条点开词缀说明，确认没有「附加物理伤害」', d:'这是勾「我已检查并确认没有」。本地词缀只作用于武器攻击，对法术无效。'},
   {t:'确认没有把「增加物理伤害 %」当成法术加成', d:'点开说明看范围。写着「此物品」的就是本地词缀，法术吃不到。'},
   {t:'换上去看一眼技能面板，伤害确实涨了', d:'唯一有效的验证方式：装上后把鼠标悬停在主力技能上看数值变化。不看 DPS 数字。'},
