@@ -26,7 +26,12 @@ const guides = (await getCollection('guides', (e) => !e.data.draft)).sort(
       <h3>血法师 · 物理腐血流 1.0 开荒速查</h3>
       <p>升华顺序、技能三段、词条优先级、四条红线。一页看完，A4 可直接打印贴墙。</p>
     </a>
-    <a href="/poe2/gear-checklist.html" class="tool-card reveal" style="--i:3">
+    <a href="/poe2/weapon-picker.html" class="tool-card reveal" style="--i:3">
+      <span class="tool-label">选购清单</span>
+      <h3>血法师 · 武器选购一页清单</h3>
+      <p>不看 DPS 只看词缀：三条硬原则、六级优先级、三档命中判定。七步验货，走完就能决定买不买。</p>
+    </a>
+    <a href="/poe2/gear-checklist.html" class="tool-card reveal" style="--i:4">
       <span class="tool-label">交互清单</span>
       <h3>天赋 / 装备 / 属性 体检清单</h3>
       <p>点一下打勾，进度自动存在浏览器里。换装、过完一章、觉得变脆时，各过一遍。</p>
@@ -36,7 +41,7 @@ const guides = (await getCollection('guides', (e) => !e.data.draft)).sort(
   {
     guides.length === 0 ? (
       <p class="empty">
-        暂无文章。上面两份工具页先看着，写新的会出现在这里。
+        暂无文章。上面几份工具页先看着，写新的会出现在这里。
       </p>
     ) : (
       <div class="list">

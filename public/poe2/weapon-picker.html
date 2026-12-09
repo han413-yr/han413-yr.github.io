@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POE2 血法师 · 武器选购一页清单</title>
+<style>
+  :root{
+    --bg:#14100f; --bg2:#1c1615; --card:#1f1917;
+    --line:#332824; --line2:#453430;
+    --txt:#ece5e1; --dim:#9d8f89; --dim2:#6f625d;
+    --blood:#c0392b; --blood2:#e05a48;
+    --gold:#c9a227; --spirit:#7b8fd4; --res:#4aa3a0; --green:#5f9e6b;
+    --r:9px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt); font-size:13.5px; line-height:1.58;
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:28px 22px 60px}
+
+  header{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+  h1{font-size:23px;font-weight:700;letter-spacing:.3px;line-height:1.3}
+  h1 span{color:var(--blood2)}
+  .sub{color:var(--dim);font-size:12.5px;margin-top:5px}
+  .thesis{
+    margin-top:12px;padding:11px 14px;border-radius:var(--r);
+    background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.28);
+    font-size:12.5px;color:#d9b7b1;line-height:1.7;
+  }
+  .thesis b{color:#f0c9c2}
+
+  section{margin-bottom:20px}
+  .sec-h{display:flex;align-items:baseline;gap:9px;margin-bottom:3px}
+  .sec-n{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--blood2);
+    border:1px solid rgba(192,57,43,.4);padding:1px 7px;border-radius:4px}
+  .sec-t{font-size:16px;font-weight:700}
+  .sec-d{font-size:12px;color:var(--dim);margin:3px 0 10px}
+  .sec-d b{color:#dbc9c3;font-weight:600}
+
+  /* 三原则 */
+  .p3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 12px}
+  .pc .k{font-size:10.5px;font-weight:700;color:var(--blood2);letter-spacing:.6px;margin-bottom:4px}
+  .pc .v{font-size:12.5px;font-weight:600;line-height:1.45}
+  .pc .m{font-size:11.5px;color:var(--dim);margin-top:4px;line-height:1.6}
+
+  /* 词缀阶梯 */
+  .ladder{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .lr{display:flex;gap:11px;padding:9px 13px;border-bottom:1px solid #271f1c;align-items:flex-start}
+  .lr:last-child{border-bottom:none}
+  .lr .n{
+    flex:0 0 22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;
+    background:rgba(224,90,72,.12);color:var(--blood2);border:1px solid rgba(224,90,72,.3);
+  }
+  .lr.top .n{background:var(--blood);color:#fff;border-color:var(--blood)}
+  .lr .b{flex:1;min-width:0}
+  .lr .t{font-size:12.5px;font-weight:600}
+  .lr .d{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.6}
+  .lr .d b{color:#cbbab4;font-weight:600}
+  .w{flex:0 0 auto;font-size:10.5px;color:var(--dim2);padding-top:2px;white-space:nowrap}
+
+  /* 命中判定 */
+  .tier{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .tc{border-radius:var(--r);padding:10px 12px;border:1px solid var(--line);background:var(--card)}
+  .tc.buy{border-color:rgba(95,158,107,.4);background:rgba(95,158,107,.07)}
+  .tc.may{border-color:rgba(201,162,39,.35);background:rgba(201,162,39,.06)}
+  .tc.no{border-color:rgba(224,90,72,.35);background:rgba(224,90,72,.06)}
+  .tc .l{font-size:10.5px;font-weight:700;letter-spacing:.8px;margin-bottom:4px}
+  .tc.buy .l{color:var(--green)} .tc.may .l{color:var(--gold)} .tc.no .l{color:var(--blood2)}
+  .tc .c{font-size:12px;font-weight:600;line-height:1.5}
+  .tc .a{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.55}
+
+  /* 验货清单 */
+  .list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .row{display:flex;gap:11px;padding:9px 13px;border-bottom:1px solid #271f1c;cursor:pointer;align-items:flex-start;transition:background .12s}
+  .row:last-child{border-bottom:none}
+  .row:hover{background:#241d1a}
+  .box{width:14px;height:14px;flex:0 0 14px;border:1.5px solid var(--line2);border-radius:4px;margin-top:3px;position:relative;transition:.15s}
+  .row.done .box{background:var(--blood);border-color:var(--blood)}
+  .row.done .box::after{content:"";position:absolute;left:3.5px;top:1px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .body{flex:1;min-width:0}
+  .t{font-size:12.5px;font-weight:600;line-height:1.5}
+  .row.done .t{opacity:.45;text-decoration:line-through;text-decoration-color:var(--dim2)}
+  .d{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.6}
+  .row.done .d{opacity:.4}
+  .d b{color:#cbbab4;font-weight:600}
+
+  /* 阶段 */
+  .stage{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .sg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;position:relative}
+  .sg .h{font-size:11px;font-weight:700;color:var(--dim2);letter-spacing:.5px}
+  .sg .m{font-size:12px;font-weight:600;margin-top:5px;line-height:1.5}
+  .sg .x{font-size:11px;color:var(--dim);margin-top:4px;line-height:1.6}
+
+  .note{background:var(--bg2);border-left:2px solid var(--line2);border-radius:0 8px 8px 0;
+    padding:10px 13px;margin:10px 0 0;font-size:11.5px;color:var(--dim);line-height:1.7}
+  .note b{color:var(--txt);font-weight:600}
+  .note.warn{border-left-color:var(--blood);background:rgba(192,57,43,.06);color:#d3b6b0}
+  .note.warn b{color:#f2cfc8}
+
+  .bar{position:sticky;top:0;z-index:20;background:rgba(20,16,15,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:8px 22px;margin:0 -22px 18px}
+  .bar-in{max-width:856px;margin:0 auto;display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--dim)}
+  .track{flex:1;height:4px;border-radius:3px;background:#2a221f;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--blood),var(--blood2));transition:width .3s}
+  .cnt{font-variant-numeric:tabular-nums;color:var(--txt);font-weight:600}
+  .reset{background:none;border:1px solid var(--line2);color:var(--dim2);font-size:10.5px;padding:2px 8px;border-radius:5px;cursor:pointer}
+  .reset:hover{color:var(--txt);border-color:var(--dim2)}
+
+  footer{border-top:1px solid var(--line);margin-top:26px;padding-top:12px;font-size:11px;color:var(--dim2);line-height:1.8}
+
+  @media (max-width:700px){
+    .p3,.tier,.stage{grid-template-columns:1fr}
+    .wrap{padding:20px 14px 50px}
+    .bar{margin:0 -14px 16px;padding:8px 14px}
+  }
+
+  @media print{
+    :root{--bg:#fff;--bg2:#fafafa;--card:#fff;--line:#d8d8d8;--line2:#bbb;
+      --txt:#1a1a1a;--dim:#4a4a4a;--dim2:#6a6a6a;--blood:#b3352a;--blood2:#a52f24;
+      --green:#2f6b3d;--gold:#8a6d10;--res:#2b6b68}
+    body{background:#fff;font-size:8.4pt;line-height:1.38}
+    .wrap{max-width:none;padding:0}
+    .bar{display:none}
+    header{padding-bottom:7px;margin-bottom:9px}
+    h1{font-size:15pt} .sub{font-size:8pt;margin-top:2px}
+    .thesis{font-size:7.8pt;padding:6px 9px;margin-top:7px;background:#f7f3f2;border-color:#ddd;color:#333;line-height:1.5}
+    .thesis b{color:#000}
+    section{margin-bottom:9px;page-break-inside:avoid}
+    .sec-h{gap:6px;margin-bottom:1px}
+    .sec-n{font-size:7pt;padding:0 5px}
+    .sec-t{font-size:10.5pt}
+    .sec-d{font-size:7.6pt;margin:1px 0 5px;color:#444}
+    .sec-d b{color:#000}
+    .p3,.tier,.stage{gap:5px}
+    .pc,.tc,.sg{padding:6px 7px}
+    .pc .k{font-size:6.8pt;margin-bottom:2px}
+    .pc .v{font-size:7.8pt}
+    .pc .m{font-size:7pt;margin-top:2px;line-height:1.45}
+    .tc .l{font-size:6.8pt;margin-bottom:2px}
+    .tc .c{font-size:7.6pt} .tc .a{font-size:7pt;margin-top:1px}
+    .lr{padding:5px 8px;gap:8px}
+    .lr .n{flex:0 0 16px;height:16px;font-size:7.5pt;border-radius:3px}
+    .lr .t{font-size:7.8pt} .lr .d{font-size:7pt;margin-top:1px;line-height:1.45}
+    .w{font-size:6.8pt}
+    .row{padding:5px 8px;page-break-inside:avoid}
+    .row.done .t{opacity:1;text-decoration:none} .row.done .d{opacity:1}
+    .row.done .box{background:#fff;border-color:#999}
+    .box{border-color:#999;border-radius:2px;width:11px;height:11px;flex:0 0 11px;margin-top:2px}
+    .t{font-size:7.8pt} .d{font-size:7pt;margin-top:1px}
+    .sg .h{font-size:6.8pt} .sg .m{font-size:7.8pt;margin-top:2px} .sg .x{font-size:7pt;margin-top:2px}
+    .note{font-size:7pt;padding:6px 9px;margin-top:5px;background:#fafafa;color:#444}
+    .note b{color:#000}
+    footer{font-size:6.8pt;margin-top:10px;padding-top:6px;color:#666}
+    @page{margin:9mm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>血法师 · <span>武器选购一页清单</span></h1>
+  <div class="sub">《流放之路2》1.0 · 女巫 → 血法师 · 物理 + 腐化之血 · 配装时放在旁边扫一眼</div>
+  <div class="thesis">
+    <b>一句话：你是法术流派，武器面板上那个伤害数字跟你没关系。只看词缀，不看 DPS。</b>
+    买之前只问三个问题——有没有技能等级？有没有法术伤害？有没有施法速度？三个都没有，直接翻下一个摊。
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar-in">
+    <span>验货项</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="cnt" id="cnt">0 / 0</span>
+    <button class="reset" id="reset">清空</button>
+  </div>
+</div>
+
+<section>
+  <div class="sec-h"><span class="sec-n">01</span><span class="sec-t">三条硬原则</span></div>
+  <div class="sec-d">这三条不依赖版本，1.0 怎么改都成立。</div>
+  <div class="p3">
+    <div class="pc">
+      <div class="k">不看 DPS</div>
+      <div class="v">面板伤害是给攻击流看的</div>
+      <div class="m">你是法术，武器的基础物理/元素伤害一丝都吃不到。判断强弱看词缀，其次看技能面板变化。</div>
+    </div>
+    <div class="pc">
+      <div class="k">首选法杖</div>
+      <div class="v">法杖 &gt; 魔杖＋专注</div>
+      <div class="m">双手法杖词缀数值上限更高，一条高阶技能等级能顶半件装备。魔杖＋专注是抗性缺口一直补不上时的妥协方案。</div>
+    </div>
+    <div class="pc">
+      <div class="k">攻击武器无效</div>
+      <div class="v">剑 / 斧 / 锤 / 弓 全部不要</div>
+      <div class="m">看词缀再好看也没用，法术完全不共享这些加成。这类掉落直接卖。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="sec-n">02</span><span class="sec-t">词缀优先级（从高到低）</span></div>
+  <div class="sec-d">按顺序找，<b>找到第 1 条就可以停止犹豫直接买</b>；第 4 条以下属于锦上添花。</div>
+  <div class="ladder">
+    <div class="lr top"><span class="n">1</span><div class="b"><div class="t">+ 所有法术技能等级</div><div class="d">单条最值钱。技能等级是乘法级收益，见到不要犹豫。 <b>全身最值得花钱的一条。</b></div></div><span class="w">核心</span></div>
+    <div class="lr top"><span class="n">2</span><div class="b"><div class="t">+ 物理法术技能等级</div><div class="d">和第 1 条叠加生效。两条同时出就是这版的极品。</div></div><span class="w">核心</span></div>
+    <div class="lr"><span class="n">3</span><div class="b"><div class="t">增加法术伤害 %</div><div class="d">注意是<b>法术伤害</b>，不是「增加物理伤害 %」——后者多半是本地词缀，只作用于武器攻击。</div></div><span class="w">高</span></div>
+    <div class="lr"><span class="n">4</span><div class="b"><div class="t">施法速度</div><div class="d">对你<b>双重收益</b>：既提高输出，又提高命中频率——而命中频率就是腐化之血和生命残迹的燃料。</div></div><span class="w">高</span></div>
+    <div class="lr"><span class="n">5</span><div class="b"><div class="t">降低技能消耗</div><div class="d">血法师专属<b>防御</b>词缀。占血术让生命消耗 = 魔力消耗，降消耗就是降你自己的掉血速度。</div></div><span class="w">中</span></div>
+    <div class="lr"><span class="n">6</span><div class="b"><div class="t">生命 / 抗性</div><div class="d">武器如果能出这两条，优先抗性。抗性缺口永远比伤害缺口致命。</div></div><span class="w">补位</span></div>
+  </div>
+  <div class="note warn">
+    <b>三个陷阱词缀，看到就要警觉：</b>「附加物理伤害」只作用于武器攻击，对法术完全无效，最容易骗到走物理路线的玩家；「增加物理伤害 %」大概率同理；「+ 最大魔力」对你几乎没用——你不需要魔力池，你需要每次少付一点。
+    <b>买前一定逐条点开词缀说明</b>：本地词缀会标注范围或写着「此物品」，那一类对法术全部无效。这个习惯能省下几千金币。
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="sec-n">03</span><span class="sec-t">命中判定：三档，扫一眼就决定</span></div>
+  <div class="sec-d">不用评分，不用比较，直接归到某一档里。</div>
+  <div class="tier">
+    <div class="tc buy">
+      <div class="l">必买</div>
+      <div class="c">有「+ 法术技能等级」或「+ 物理法术等级」</div>
+      <div class="a">一条就够，不用追两条。这是能带很久的武器。</div>
+    </div>
+    <div class="tc may">
+      <div class="l">可买</div>
+      <div class="c">「法术伤害 %」＋「施法速度」同时有</div>
+      <div class="a">没有技能等级时的过渡选择。两条缺一就再考虑。</div>
+    </div>
+    <div class="tc no">
+      <div class="l">跳过</div>
+      <div class="c">上面两样都没有</div>
+      <div class="a">词缀再多也是噪音。别因为「看起来词缀很满」就买。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="sec-n">04</span><span class="sec-t">买前三阶段目标</span></div>
+  <div class="sec-d">不同等级该追的东西不一样，<b>别在 20 级追 45 级的装备</b>。</div>
+  <div class="stage">
+    <div class="sg">
+      <div class="h">1–20 级</div>
+      <div class="m">用掉落的，别花钱</div>
+      <div class="x">只在「技能面板伤害明显提升」时换。这个阶段武器几小时就淘汰。</div>
+    </div>
+    <div class="sg">
+      <div class="h">20–45 级</div>
+      <div class="m">拿到一条技能等级</div>
+      <div class="x">技能等级或物理法术等级，任一条即可。同时开始盯「降低技能消耗」。</div>
+    </div>
+    <div class="sg">
+      <div class="h">45 级以后</div>
+      <div class="m">双技能等级 + 施法速度</div>
+      <div class="x">这时候武器是你全身最值得投资的一件——它一件顶三件。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="sec-n">05</span><span class="sec-t">验货流程（可打勾，自动保存）</span></div>
+  <div class="sec-d">看到心仪的武器，按顺序过一遍。<b>任何一项不过就放弃，不要「先买了再说」。</b></div>
+  <div class="list" id="list"></div>
+</section>
+
+<section>
+  <div class="sec-h"><span class="sec-n">06</span><span class="sec-t">三条红线</span></div>
+  <div class="note warn" style="margin-top:2px">
+    <b>1. 不买「附加物理伤害」。</b>这条是加在武器本地的，只作用于这把武器的攻击。它看起来和「物理」沾边，特别容易骗到物理路线玩家。<br>
+    <b>2. 不为「附带技能好用」买差词缀的武器。</b>武器白送的技能前期确实能当过渡，但它是赠品，词缀才是本体。<br>
+    <b>3. 钱包永远留 500～1000 金币。</b>洗一点天赋 250 金币。卡死你的通常不是打不过 Boss，是想改天赋改不了。
+  </div>
+</section>
+
+<footer>
+  词缀优先级来自 1.0 已确认机制：占血术（技能生命消耗 = 魔力消耗）、腐化之血（高频命中触发，上限为敌人最大生命一半）、生命残迹（命中每 3 秒必掉）。<br>
+  具体数值与词缀池可能随版本调整，本清单只定判断顺序，不写数值门槛。开服后在物品筛选框直接搜 <b>Physical</b>、<b>Spell</b>、<b>Cast Speed</b> 更准。<br>
+  先活下来，再谈伤害。
+</footer>
+
+</div>
+
+<script>
+const ITEMS = [
+  {t:'确认是法杖或魔杖＋专注', d:'剑 / 斧 / 锤 / 弓 直接跳过，不用继续看。'},
+  {t:'找到「+ 法术技能等级」或「+ 物理法术技能等级」', d:'这条决定它属于「必买」档。有就继续，没有才往下走。'},
+  {t:'没有技能等级时，确认同时有「法术伤害 %」＋「施法速度」', d:'两条缺一就不要买，宁可等下一次刷新。'},
+  {t:'逐条点开词缀说明，确认没有「附加物理伤害」', d:'这是勾「我已检查并确认没有」。本地词缀只作用于武器攻击，对法术无效。'},
+  {t:'确认没有把「增加物理伤害 %」当成法术加成', d:'点开说明看范围。写着「此物品」的就是本地词缀，法术吃不到。'},
+  {t:'换上去看一眼技能面板，伤害确实涨了', d:'唯一有效的验证方式：装上后把鼠标悬停在主力技能上看数值变化。不看 DPS 数字。'},
+  {t:'价格下单前，钱包仍留着 500 以上金币', d:'洗点一次 250。开荒期金币紧，别为一把很快就会淘汰的武器花光。'}
+];
+
+const KEY = 'poe2-weapon-picker-v1';
+let state = {};
+try{ state = JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ state = {}; }
+
+const list = document.getElementById('list');
+ITEMS.forEach((r,i)=>{
+  const done = !!state['w'+i];
+  const el = document.createElement('div');
+  el.className = 'row' + (done?' done':'');
+  el.dataset.id = 'w'+i;
+  el.innerHTML = `<span class="box"></span><div class="body"><div class="t">${i+1}. ${r.t}</div><div class="d">${r.d}</div></div>`;
+  list.appendChild(el);
+});
+
+function refresh(){
+  const n = Object.keys(state).filter(k=>state[k]).length;
+  document.getElementById('cnt').textContent = n + ' / ' + ITEMS.length;
+  document.getElementById('fill').style.width = (n/ITEMS.length*100) + '%';
+}
+refresh();
+
+list.addEventListener('click', e=>{
+  const row = e.target.closest('.row[data-id]');
+  if(!row) return;
+  const id = row.dataset.id;
+  state[id] = !state[id];
+  row.classList.toggle('done', state[id]);
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  refresh();
+});
+
+document.getElementById('reset').addEventListener('click', ()=>{
+  if(!confirm('清空所有打勾记录？')) return;
+  state = {};
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  document.querySelectorAll('.row.done').forEach(r=>r.classList.remove('done'));
+  refresh();
+});
+</script>
+<style>
+  .site-back{position:fixed;right:16px;bottom:16px;z-index:99;display:inline-flex;align-items:center;
+    gap:5px;padding:8px 14px;border-radius:999px;background:#c0392b;color:#fff !important;
+    font-size:12.5px;font-family:system-ui,"Microsoft YaHei",sans-serif;text-decoration:none;
+    box-shadow:0 4px 16px rgba(0,0,0,.4);opacity:.9;transition:opacity .15s,transform .15s}
+  .site-back:hover{opacity:1;transform:translateY(-1px);text-decoration:none}
+  @media print{.site-back{display:none}}
+</style>
+<a href="/guides/" class="site-back">返回站点</a>
+</body>
+</html>
